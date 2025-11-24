@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    
+    .container {
+        border: 2px solid #7fffd4;
+        padding: 20px;
+        width: 700px;
+        margin: 30px auto;
+        border-radius: 10px;
+        box-shadow: 2px 2px 10px rgba(231, 8, 8, 0.2);
+        background-color: #f9f9f9;
+    }
+        table,th,td{
+    border:1px solid black;
+    border-collapse: collapse;
+    padding: 5px;
+}
+input[type="text"],input[type="number"],select{
+    width:150px;
+    padding:5px;
+}
+.deleteBtn
+{
+    background-color:red;
+    color:white;
+    border: none;
+    padding:5px 10px;
+    cursor: pointer;
+}
+.saveBtn
+{
+    background-color: #7fffd4;
+    border:none;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+
+
+
+
+    </style>
+   
+</head>
+<body>
+    <div class="container">
+    <h2>STUDENT FORM</h2>
+    <form id="studentForm">
+        <label>Name</label>
+        <input type="text" id="name" required><br><br>
+        <label>Age</label>
+        <input type="number" id="age" required><br><br>
+        <label>Gender</label>
+        <input type="radio" name="gender" value="Male" checked>Male
+        <input type="radio" name="gender" value="Female">Female<br><br>
+        <label>Course</label>
+        <select id="course">
+            <option value="Python">Python</option>
+            <option value="Javascript">Javascript</option>
+            <option value="Java">Java</option>
+            <option value="c">c</option>
+              </select>
+            <label>E-mail</label>
+             
+            <input type="text" id="email" required><br><br>
+            <button type="button" class="saveBtn" onclick="savestudent()">Save</button>
+            
+        
+    </form>
+    <h3>student list</h3>
+    <table id="studentTable">
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>COURSE</th>
+            <th>GENDER</th>
+            <th>EMAIL</th>
+            <th>ACTION</th>
+        </tr>
+    </table>
+    </div>
+    <script>
+        function savestudent(){
+        var name=document.getElementById("name").value;
+        var age=document.getElementById("age").value;
+        var email=document.getElementById("email").value;
+        var course=document.getElementById("course").value;
+
+        var genderElems=document.getElementsByName("gender");
+        var gender='';
+        for(var i=0;i<genderElems.length;i++)
+    {
+        if(genderElems[i].checked)
+    {
+        gender=genderElems[i].value;
+        break;
+    }
+    }
+    var table=document.getElementById("studentTable");
+    var row=table.insertRow(-1);
+    row.insertCell(0).innerText=name;
+    row.insertCell(1).innerText=age;
+    row.insertCell(2).innerText=course;
+    row.insertCell(3).innerText=gender;
+    row.insertCell(4).innerText=email;
+    var actioncell=row.insertCell(5);
+    var delBtn=document.createElement("button");
+    delBtn.innerText="Delete";
+    delBtn.className="deleteBtn";
+    delBtn.onclick=function()
+    {
+        table.deleteRow(row.rowIndex);
+    };
+    actioncell.appendChild(delBtn);
+     document.getElementById("studentForm").reset();
+}
+    </script>
+    
+</body>
+</html>
